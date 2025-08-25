@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Rini 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+      overflow-x: hidden;
+      color: #333;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+      transition: opacity 1s ease, transform 1s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .visible { opacity: 1; transform: translateY(0); }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3em;
+      color: #ff3366;
+      margin-bottom: 30px;
+    }
+
+    .love-letter {
+      max-width: 700px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 50px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 50px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover { transform: scale(1.05); }
+
+    .heart-button {
+      font-size: 3em;
+      color: #ff3366;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .heart-button:hover { transform: scale(1.2); }
+
+    .final-message {
+      display: none;
+      font-size: 1.5em;
+      margin-top: 20px;
+      color: #ff3366;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .petal {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: pink;
+      border-radius: 50%;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Fullscreen modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 70%;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      transform: scale(0.8);
+      animation: scaleUp 0.5s ease forwards;
+      margin-bottom: 20px;
+    }
+
+    .modal .message {
+      color: #fff;
+      font-size: 1.3em;
+      text-align: center;
+      max-width: 80%;
+      opacity: 0;
+      animation: fadeText 0.7s ease forwards 0.5s;
+    }
+
+    .close-btn {
+      color: #fff;
+      font-size: 2em;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes scaleUp { from {transform: scale(0.8);} to {transform: scale(1);} }
+    @keyframes fadeText { from {opacity:0;} to {opacity:1;} }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="section visible">
+      <h1>Happy Birthday Rini 💕</h1>
+    </div>
+
+    <div class="section">
+      <div class="love-letter">
+        <p>My dearest Rini,</p>
+        <p>Every moment with you feels like a beautiful dream I never want to wake up from. Your smile brightens my darkest days, and your laughter is the sweetest melody in my life. Today, on your special day, I want you to know just how much you mean to me. I love you more than words can ever express, and I’m grateful for every single memory we’ve shared together. Here’s to many more birthdays, adventures, and smiles, my love.</p>
+        <p>Forever yours,<br>SAIKAT</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="gallery">
+        <img src="rini4.jpg" alt="💭" data-message="This is our first picture together! 💖">
+        <img src="rini2.jpg" alt="😇" data-message="Laxmi infront of Saraswati">
+        <img src="rini5.jpg" alt="😁" data-message="Our first Puja">
+        <img src="rini6.jpg" alt="😎" data-message="Best Day out🤩">
+        <img src="rini3.jpg" alt="😍" data-message="Captured by your personal photgrapher📷">
+        <img src="rini1.jpg" alt="🫠" data-message="You're the Best person I've ever meet🫂">
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="heart-button" onclick="showMessage()">💖</span>
+      <div class="final-message" id="finalMessage">Rini, you are my everything. Happy Birthday, my love! 🎉💖</div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <img id="modal-img" src="" alt="Expanded Photo">
+    <div class="message" id="modal-message"></div>
+  </div>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="A_Thousand_Years.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Scroll animations
+    const sections = document.querySelectorAll('.section');
+    window.addEventListener('scroll', () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){
+          sec.classList.add('visible');
+        }
+      });
+    });
+
+    // Heart click
+    function showMessage() {
+      document.getElementById('finalMessage').style.display = 'block';
+    }
+
+    // Floating petals
+    const petals = [];
+    for(let i = 0; i < 40; i++){
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random()*100 + '%';
+      petal.style.top = Math.random()*window.innerHeight + 'px';
+      petal.style.width = (10 + Math.random()*20) + 'px';
+      petal.style.height = (10 + Math.random()*20) + 'px';
+      petal.style.opacity = 0.5 + Math.random()*0.5;
+      document.body.appendChild(petal);
+      petals.push({el: petal, speed: 1 + Math.random()*2, y: parseFloat(petal.style.top)});
+    }
+
+    function animatePetals(){
+      petals.forEach(p => {
+        p.y += p.speed;
+        if(p.y > window.innerHeight) p.y = -30;
+        p.el.style.top = p.y + 'px';
+      });
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    // Modal functionality
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalMsg = document.getElementById('modal-message');
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+        modalMsg.textContent = img.dataset.message;
+      });
+    });
+
+    function closeModal() { modal.style.display = 'none'; }
+    modal.addEventListener('click', e => {
+      if(e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
